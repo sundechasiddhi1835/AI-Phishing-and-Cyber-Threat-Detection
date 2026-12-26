@@ -1,0 +1,209 @@
+﻿# CYBER SENTINEL
+## AI-Powered Cyber Threat Intelligence Platform
+
+### SLIDE 1 — TITLE
+
+CYBER SENTINEL
+
+AI-Powered Cyber Threat Intelligence Platform
+
+Project Domain: Artificial Intelligence and Cybersecurity
+
+Technologies:
+Python | Machine Learning | Flask | SQLite
+
+---
+
+### SLIDE 2 — INTRODUCTION
+
+- Cybersecurity threats include phishing websites, fraudulent emails and spam messages.
+- Manual identification of suspicious content can be difficult.
+- Machine learning can learn patterns from labelled datasets.
+- Cyber Sentinel provides a common platform for classifying URLs, emails and SMS messages.
+
+---
+
+### SLIDE 3 — PROBLEM STATEMENT
+
+Users regularly encounter suspicious website links, emails and SMS messages.
+
+Manual identification is time-consuming and requires cybersecurity knowledge.
+
+An integrated system is needed to classify different types of inputs and maintain scan records.
+
+---
+
+### SLIDE 4 — PROJECT OBJECTIVES
+
+- Develop URL phishing detection.
+- Develop email phishing detection.
+- Develop SMS spam detection.
+- Integrate machine-learning models into a Flask application.
+- Store scan history using SQLite.
+- Display analytics and evaluation metrics.
+- Generate downloadable CSV reports.
+
+---
+
+### SLIDE 5 — TECHNOLOGIES USED
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming |
+| Flask | Backend |
+| Scikit-learn | Machine Learning |
+| Pandas | Data Processing |
+| NumPy | Numerical Operations |
+| SQLite | Database |
+| HTML | Web Structure |
+| CSS | Styling |
+| JavaScript | Dashboard Interaction |
+
+---
+
+### SLIDE 6 — DATASETS
+
+Three separate datasets are used.
+
+1. UCI SMS Spam Collection.
+2. UCI PhiUSIIL Phishing URL Dataset.
+3. Hugging Face Phishing Email Dataset.
+
+Cleaned dataset sizes:
+
+- SMS: 5,160 records.
+- URL: 235,370 records.
+- Email: 17,521 records.
+
+---
+
+### SLIDE 7 — MACHINE LEARNING MODELS
+
+URL Detection:
+- Character-level HashingVectorizer.
+- SGDClassifier with log-loss.
+- Output: Legitimate / Phishing.
+
+Email Detection:
+- TF-IDF.
+- SGDClassifier with log-loss.
+- Output: Legitimate / Phishing.
+
+SMS Detection:
+- TF-IDF.
+- Logistic Regression.
+- Output: Legitimate / Spam.
+
+---
+
+### SLIDE 8 — SYSTEM ARCHITECTURE
+
+User
+  |
+  v
+Flask Web Dashboard
+  |
+  v
+Threat Scanner
+  |
+  +---- URL Model
+  |
+  +---- Email Model
+  |
+  +---- SMS Model
+  |
+  v
+Classification Result
+  |
+  +---- SQLite Database
+  |
+  +---- Dashboard Analytics
+  |
+  +---- CSV Report
+
+---
+
+### SLIDE 9 — APPLICATION FEATURES
+
+- Security Overview.
+- Threat Scanner.
+- AI Models.
+- Model Evaluation.
+- Security Analytics.
+- Scan History.
+- CSV Report Download.
+
+---
+
+### SLIDE 10 — MODEL EVALUATION
+
+Held-out test dataset results:
+
+| Model | Accuracy |
+|---|---:|
+| URL Detection | 99.35% |
+| Email Detection | 97.91% |
+| SMS Detection | 98.06% |
+
+Additional metrics:
+- Precision.
+- Recall.
+- F1-score.
+- Confusion Matrix.
+
+---
+
+### SLIDE 11 — DATABASE AND REPORTING
+
+SQLite database stores:
+- Scan ID.
+- Input text.
+- Input type.
+- Prediction.
+- Confidence estimate.
+- Timestamp.
+
+The dashboard displays previous scans and provides CSV report downloads.
+
+---
+
+### SLIDE 12 — LIMITATIONS
+
+- Performance depends on training data.
+- New attack patterns may not be recognized.
+- No live domain reputation checking.
+- No live threat-intelligence feeds.
+- Model predictions are estimates, not guarantees.
+
+---
+
+### SLIDE 13 — FUTURE SCOPE
+
+- Live threat-intelligence integration.
+- Domain reputation analysis.
+- Explainable AI.
+- Independent real-world testing.
+- Secure user authentication.
+- PDF report generation.
+
+---
+
+### SLIDE 14 — CONCLUSION
+
+Cyber Sentinel demonstrates the integration of machine learning, web development and database technologies for cybersecurity classification.
+
+It provides three detection models through a common Flask dashboard, with analytics, scan history, evaluation metrics and CSV reporting.
+
+The project demonstrates the potential of machine learning as a support tool for cybersecurity analysis.
+
+---
+
+### SLIDE 15 — THANK YOU
+
+THANK YOU
+
+CYBER SENTINEL
+
+AI-Powered Cyber Threat Intelligence Platform
+
+Questions?

@@ -1,0 +1,252 @@
+﻿# CYBER SENTINEL
+## Project Viva Preparation
+
+# PART A: GENERAL PROJECT QUESTIONS
+
+### Q1. What is Cyber Sentinel?
+
+Cyber Sentinel is a machine-learning-based cybersecurity analysis platform that identifies potentially suspicious URLs, phishing emails and spam SMS messages.
+
+It uses Python, Flask, Scikit-learn and SQLite.
+
+### Q2. What is the main objective of your project?
+
+The main objective is to develop an integrated platform that uses machine learning to classify URLs, emails and SMS messages and displays the results through a web dashboard.
+
+### Q3. Why did you select this project?
+
+Phishing and spam are common cybersecurity threats. I selected this project to understand how machine learning can be applied to cybersecurity and how different ML models can be integrated into a web application.
+
+### Q4. What are the main features?
+
+- URL phishing detection.
+- Email phishing detection.
+- SMS spam detection.
+- Scan history.
+- Dashboard analytics.
+- Model evaluation.
+- CSV report generation.
+
+### Q5. What is phishing?
+
+Phishing is a cyberattack technique in which attackers use deceptive messages or websites to trick users into revealing sensitive information or performing unsafe actions.
+
+### Q6. What is spam?
+
+Spam refers to unsolicited or unwanted messages, often sent in bulk. Some spam messages may contain fraudulent links or scams.
+
+# PART B: MACHINE LEARNING QUESTIONS
+
+### Q7. What is machine learning?
+
+Machine learning is a branch of artificial intelligence that enables computers to learn patterns from data and make predictions without explicitly programming every decision.
+
+### Q8. Which machine learning models are used?
+
+- URL: SGDClassifier with log-loss.
+- Email: SGDClassifier with log-loss.
+- SMS: Logistic Regression.
+
+### Q9. What is TF-IDF?
+
+TF-IDF stands for Term Frequency-Inverse Document Frequency.
+
+It converts text into numerical features by measuring the importance of words in a document relative to a collection of documents.
+
+### Q10. What is HashingVectorizer?
+
+HashingVectorizer converts text features into numerical vectors using a hashing function.
+
+In this project, it is used for character-level URL feature extraction.
+
+### Q11. What is Logistic Regression?
+
+Logistic Regression is a supervised machine-learning classification algorithm that estimates the probability of a class.
+
+### Q12. What is SGDClassifier?
+
+SGDClassifier is a linear classification algorithm trained using Stochastic Gradient Descent.
+
+The project uses its log-loss configuration for classification.
+
+### Q13. What is supervised learning?
+
+Supervised learning is a machine-learning approach in which a model learns from labelled training examples.
+
+### Q14. What is data preprocessing?
+
+Data preprocessing involves preparing raw data before training.
+
+It may include:
+- Handling missing values.
+- Removing duplicate records.
+- Cleaning text.
+- Standardizing labels.
+- Preparing features.
+
+### Q15. What is a training dataset?
+
+A training dataset is the portion of data used by the machine-learning model to learn patterns.
+
+### Q16. What is a test dataset?
+
+A test dataset is a separate portion of data used to evaluate the trained model's performance.
+
+# PART C: MODEL EVALUATION
+
+### Q17. What is accuracy?
+
+Accuracy is the percentage of total predictions that are correct.
+
+Formula:
+
+Accuracy = Correct Predictions / Total Predictions
+
+### Q18. What is precision?
+
+Precision measures how many predictions for a particular class are actually correct.
+
+### Q19. What is recall?
+
+Recall measures how many actual examples of a particular class are correctly identified.
+
+### Q20. What is F1-score?
+
+F1-score is the harmonic mean of precision and recall.
+
+### Q21. What is a confusion matrix?
+
+A confusion matrix is a table that compares actual classifications with predicted classifications.
+
+It shows correct and incorrect predictions.
+
+### Q22. What are your model accuracy results?
+
+- URL model: 99.35%.
+- Email model: 97.91%.
+- SMS model: 98.06%.
+
+These values are from held-out test datasets.
+
+### Q23. Does 99.35% accuracy guarantee that every phishing URL will be detected?
+
+No. The result represents performance on the selected test dataset. Real-world performance may differ because of new threats, dataset bias and previously unseen patterns.
+
+### Q24. What is the email decision threshold?
+
+The email model uses a validation-selected decision threshold of approximately 0.42435 to classify phishing probability.
+
+It is a classification cutoff, not a guarantee of prediction confidence.
+
+# PART D: BACKEND AND DATABASE
+
+### Q25. What is Flask?
+
+Flask is a lightweight Python web framework used to develop web applications and backend services.
+
+### Q26. Why did you use Flask?
+
+Flask provides a simple way to connect Python machine-learning models with a web-based dashboard.
+
+### Q27. What is SQLite?
+
+SQLite is a lightweight relational database that stores information in a local database file.
+
+### Q28. Why did you use SQLite?
+
+SQLite does not require a separate database server. It is suitable for a small local academic application.
+
+### Q29. What information is stored in the database?
+
+- Scan ID.
+- Input text.
+- Input type.
+- Prediction.
+- Confidence estimate.
+- Date and time.
+
+### Q30. What is an API?
+
+An API is an interface that allows different software components to communicate with one another.
+
+The Flask application provides API endpoints used by the dashboard.
+
+# PART E: PROJECT IMPLEMENTATION
+
+### Q31. How does your project work?
+
+1. The user opens the dashboard.
+2. The user selects URL, email or SMS detection.
+3. The user enters the input.
+4. Flask receives the request.
+5. The corresponding trained model processes the input.
+6. The model generates a classification.
+7. The result is displayed.
+8. The scan record is stored in SQLite.
+
+### Q32. What is the purpose of the dashboard?
+
+The dashboard provides a common interface to scan inputs, view model information, inspect evaluation metrics, view analytics and access scan history.
+
+### Q33. What is a CSV report?
+
+CSV stands for Comma-Separated Values. It is a text-based tabular file format that can be opened in spreadsheet software.
+
+### Q34. What are the limitations of your project?
+
+- Models depend on their training datasets.
+- New attack patterns may not be recognized.
+- No live domain reputation checks are implemented.
+- No live threat-intelligence feeds are integrated.
+- Predictions are not guaranteed to be correct.
+
+### Q35. What is the future scope?
+
+- Live threat-intelligence integration.
+- Domain reputation checking.
+- Improved explainability.
+- Independent real-world dataset testing.
+- Secure user authentication.
+- PDF report generation.
+
+# PART F: IMPORTANT SHORT FORMS
+
+| Short Form | Full Form |
+|---|---|
+| AI | Artificial Intelligence |
+| ML | Machine Learning |
+| URL | Uniform Resource Locator |
+| SMS | Short Message Service |
+| TF-IDF | Term Frequency-Inverse Document Frequency |
+| SGD | Stochastic Gradient Descent |
+| API | Application Programming Interface |
+| CSV | Comma-Separated Values |
+| SQL | Structured Query Language |
+| HTML | HyperText Markup Language |
+| CSS | Cascading Style Sheets |
+| F1 | F1-score |
+
+# PART G: PROJECT DEMONSTRATION ORDER
+
+During the project demonstration:
+
+1. Introduce Cyber Sentinel.
+2. Explain the problem statement and objectives.
+3. Open the local Flask dashboard.
+4. Show the Security Overview.
+5. Demonstrate URL detection.
+6. Demonstrate email detection.
+7. Demonstrate SMS detection.
+8. Explain the three machine-learning models.
+9. Open Model Evaluation.
+10. Explain accuracy and confusion matrices.
+11. Show Security Analytics.
+12. Show Scan History.
+13. Download the CSV report.
+14. Explain limitations and future scope.
+
+# FINAL VIVA TIP
+
+Explain the project in your own words.
+
+Do not claim that the application guarantees detection of every cyber threat. Clearly explain that the models classify inputs using patterns learned from their training datasets.

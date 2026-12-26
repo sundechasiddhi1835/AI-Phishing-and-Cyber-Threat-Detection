@@ -1,0 +1,185 @@
+﻿# CYBER SENTINEL
+## System Architecture and Workflow
+
+### 1. Introduction
+
+Cyber Sentinel is a local machine-learning-based cybersecurity analysis platform developed using Python, Flask, and SQLite.
+
+The system analyzes URLs, email messages, and SMS messages using three separately trained machine-learning models.
+
+### 2. System Architecture
+
+The application consists of the following components:
+
+1. User Interface
+2. Flask Application
+3. Input Processing
+4. Machine Learning Models
+5. Prediction Generation
+6. SQLite Database
+7. Analytics and Report Generation
+
+### 3. Architecture Diagram
+
+                 USER
+                   |
+                   v
+          FLASK WEB DASHBOARD
+                   |
+                   v
+             THREAT SCANNER
+                   |
+           +-------+-------+
+           |       |       |
+           v       v       v
+          URL    EMAIL    SMS
+           |       |       |
+           v       v       v
+        URL ML   EMAIL ML  SMS ML
+         MODEL     MODEL    MODEL
+           |       |       |
+           +-------+-------+
+                   |
+                   v
+          CLASSIFICATION RESULT
+                   |
+           +-------+-------+
+           |               |
+           v               v
+        SQLITE DB       DASHBOARD
+       SCAN HISTORY      ANALYTICS
+           |               |
+           +-------+-------+
+                   |
+                   v
+              CSV REPORT
+
+### 4. Component Description
+
+#### 4.1 User Interface
+
+- Developed using HTML, CSS, and JavaScript.
+- Provides a single-page security dashboard.
+- Accepts URL, email, and SMS input.
+- Displays analysis results and historical records.
+
+#### 4.2 Flask Application
+
+- Acts as the backend of the platform.
+- Receives requests from the dashboard.
+- Loads trained machine-learning models.
+- Processes inputs and returns predictions.
+- Provides routes for statistics, analytics, evaluation, and CSV reports.
+
+#### 4.3 Input Processing
+
+The application accepts three types of input:
+
+- URL: A website address.
+- Email: Email message text.
+- SMS: Short message text.
+
+Each input is sent to its corresponding trained model.
+
+#### 4.4 Machine Learning Models
+
+URL Model:
+- Character-level URL feature extraction.
+- HashingVectorizer.
+- SGDClassifier with log-loss.
+- Output: Legitimate or Phishing.
+
+Email Model:
+- TF-IDF text feature extraction.
+- SGDClassifier with log-loss.
+- Uses the V2 model and its selected decision threshold.
+- Output: Legitimate or Phishing.
+
+SMS Model:
+- TF-IDF text feature extraction.
+- Logistic Regression.
+- Output: Legitimate or Spam.
+
+#### 4.5 Prediction Generation
+
+The selected model processes the input and generates a classification result.
+
+The application also displays a model-derived confidence estimate where available.
+
+These predictions are estimates and are not guarantees of safety or malicious activity.
+
+#### 4.6 SQLite Database
+
+The application uses SQLite to store scan records.
+
+Stored information includes:
+
+- Scan ID
+- Input text
+- Input type
+- Prediction
+- Confidence estimate
+- Scan date and time
+
+#### 4.7 Analytics
+
+The dashboard displays:
+
+- Total number of scans.
+- Prediction distribution.
+- Scan distribution by input type.
+- Daily scan activity.
+
+#### 4.8 CSV Report Generation
+
+The application provides a downloadable CSV report containing saved scan records.
+
+### 5. Working Workflow
+
+1. The user opens the Cyber Sentinel dashboard.
+2. The user selects URL, Email, or SMS detection.
+3. The user enters the corresponding text.
+4. The Flask backend receives the input.
+5. The application selects the appropriate trained model.
+6. The model processes the input and predicts a class.
+7. The application displays the result.
+8. The scan information is stored in the SQLite database.
+9. Dashboard statistics and scan history can be refreshed.
+10. The user can download the stored scan records as a CSV file.
+
+### 6. Technology Architecture
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Backend | Python, Flask |
+| Machine Learning | Scikit-learn |
+| Feature Extraction | TF-IDF, HashingVectorizer |
+| Database | SQLite |
+| Data Processing | Pandas, NumPy |
+| Visualization | Dashboard charts |
+
+### 7. Application Execution
+
+The application runs locally on the user's computer.
+
+The Flask development server provides access through:
+
+http://127.0.0.1:5000/
+
+The application does not require a cloud server or paid cybersecurity API for its current functionality.
+
+### 8. Security and Operational Limitations
+
+- The current application is a local academic prototype.
+- It does not perform live domain reputation checks.
+- It does not connect to live threat-intelligence feeds.
+- It does not verify sender identity or email authentication.
+- It does not guarantee detection of previously unseen attacks.
+- The Flask development server is intended for local development, not public production deployment.
+
+### 9. Conclusion
+
+Cyber Sentinel combines a web-based interface, machine-learning classification models, and a local database to demonstrate an integrated cybersecurity analysis workflow.
+
+Its modular architecture allows the URL, email, and SMS models to operate independently while sharing a common dashboard and database.

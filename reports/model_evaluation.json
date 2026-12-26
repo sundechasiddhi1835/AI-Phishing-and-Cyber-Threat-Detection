@@ -1,0 +1,71 @@
+﻿{
+    "project": "Cyber Sentinel",
+    "description": "Held-out test-set evaluation of trained machine learning models",
+    "models": {
+        "URL Phishing Detection": {
+            "accuracy": 99.35,
+            "test_records": 47074,
+            "classes": ["Legitimate", "Phishing"],
+            "precision": {
+                "Legitimate": 98.88,
+                "Phishing": 100.0
+            },
+            "recall": {
+                "Legitimate": 100.0,
+                "Phishing": 98.48
+            },
+            "f1_score": {
+                "Legitimate": 99.44,
+                "Phishing": 99.23
+            },
+            "confusion_matrix": [
+                [26970, 0],
+                [306, 19798]
+            ]
+        },
+        "Email Phishing Detection": {
+            "accuracy": 97.91,
+            "test_records": 2629,
+            "classes": ["Legitimate", "Phishing"],
+            "precision": {
+                "Legitimate": 98.36,
+                "Phishing": 97.15
+            },
+            "recall": {
+                "Legitimate": 98.30,
+                "Phishing": 97.25
+            },
+            "f1_score": {
+                "Legitimate": 98.33,
+                "Phishing": 97.20
+            },
+            "confusion_matrix": [
+                [1619, 28],
+                [27, 955]
+            ],
+            "decision_threshold": 0.42435
+        },
+        "SMS Spam Detection": {
+            "accuracy": 98.06,
+            "test_records": 1032,
+            "classes": ["Legitimate", "Spam"],
+            "precision": {
+                "Legitimate": 99.22,
+                "Spam": 90.30
+            },
+            "recall": {
+                "Legitimate": 98.56,
+                "Spam": 94.53
+            },
+            "f1_score": {
+                "Legitimate": 98.89,
+                "Spam": 92.37
+            },
+            "confusion_matrix": [
+                [891, 13],
+                [7, 121]
+            ]
+        }
+    },
+    "evaluation_note": "Metrics are based on held-out test datasets. They do not guarantee real-world detection performance."
+}

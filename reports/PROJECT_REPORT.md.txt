@@ -1,0 +1,274 @@
+﻿# CYBER SENTINEL
+## AI-POWERED CYBER THREAT INTELLIGENCE PLATFORM
+
+**Project Report**
+
+**Project Domain:** Artificial Intelligence and Cybersecurity
+
+**Technologies:** Python, Machine Learning, Flask, SQLite, HTML, CSS and JavaScript
+
+---
+
+# 1. ABSTRACT
+
+Cybersecurity threats such as phishing websites, fraudulent emails and spam messages pose significant risks to individuals and organizations. Identifying such threats manually can be difficult and time-consuming.
+
+Cyber Sentinel is a machine-learning-based cybersecurity analysis platform developed to classify suspicious URLs, email messages and SMS messages.
+
+The system uses three separate machine-learning models for threat classification. A Flask-based web application provides a single dashboard for submitting inputs and viewing predictions. SQLite is used to maintain scan history, while dashboard analytics and CSV reports provide additional information.
+
+The models are evaluated using accuracy, precision, recall, F1-score and confusion matrices on held-out test datasets.
+
+The project demonstrates how machine learning can be integrated with a web application to support basic cybersecurity threat classification.
+
+# 2. INTRODUCTION
+
+Phishing and spam are common forms of cyber threats. Attackers may use deceptive website links, fraudulent emails and misleading text messages to obtain sensitive information or influence users into performing unsafe actions.
+
+Traditional detection methods often depend on manually identifying suspicious patterns. Machine learning provides another approach by learning patterns from previously labelled examples.
+
+Cyber Sentinel applies machine learning to three categories of input:
+
+- Website URLs
+- Email messages
+- SMS messages
+
+The application provides a common interface for all three detection models.
+
+# 3. PROBLEM STATEMENT
+
+Users frequently encounter suspicious website links, emails and SMS messages. Manually determining whether these messages are legitimate or malicious can be challenging.
+
+There is a need for an integrated system that can analyze these different types of inputs, generate classification results and maintain a record of previous scans.
+
+# 4. OBJECTIVES
+
+1. Develop a machine-learning-based URL phishing detection model.
+2. Develop an email phishing classification model.
+3. Develop an SMS spam detection model.
+4. Integrate all three models into a Flask web application.
+5. Store scan records using SQLite.
+6. Display scan statistics and analytics.
+7. Evaluate models using standard classification metrics.
+8. Provide downloadable CSV scan reports.
+
+# 5. EXISTING SYSTEM
+
+Traditional threat identification may involve manual inspection, predefined rules or separate detection tools.
+
+Some limitations include:
+
+- Manual analysis requires time and cybersecurity knowledge.
+- Separate tools may be needed for different input types.
+- Maintaining scan history may be difficult.
+- Model performance may not be clearly presented.
+
+# 6. PROPOSED SYSTEM
+
+Cyber Sentinel combines three machine-learning classification models in one local web application.
+
+The user selects the required detection category and submits the input. The Flask backend processes the request and uses the corresponding trained model.
+
+The application displays the classification result and records scan information in SQLite.
+
+The dashboard also provides analytics, model evaluation metrics and CSV report downloads.
+
+# 7. SOFTWARE REQUIREMENTS
+
+| Component | Requirement |
+|---|---|
+| Operating System | Windows |
+| Programming Language | Python 3.12 |
+| Backend | Flask |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas and NumPy |
+| Database | SQLite |
+| Frontend | HTML, CSS and JavaScript |
+| Browser | Google Chrome or compatible browser |
+| Development Tools | Python IDLE, Notepad and CMD |
+
+# 8. METHODOLOGY
+
+The project follows these major stages:
+
+1. Dataset collection.
+2. Dataset inspection and preprocessing.
+3. Feature extraction.
+4. Machine-learning model training.
+5. Model evaluation.
+6. Flask application development.
+7. SQLite database integration.
+8. Dashboard development.
+9. Application testing.
+
+## 8.1 URL Phishing Detection
+
+The URL model uses character-level feature extraction through HashingVectorizer.
+
+An SGDClassifier with log-loss is used for classification.
+
+The output classes are:
+
+- Legitimate
+- Phishing
+
+## 8.2 Email Phishing Detection
+
+The email model uses TF-IDF to convert email text into numerical features.
+
+An SGDClassifier with log-loss is used.
+
+The second version of the model uses a decision threshold selected using validation data, subject to a minimum recall requirement.
+
+The output classes are:
+
+- Legitimate
+- Phishing
+
+## 8.3 SMS Spam Detection
+
+The SMS model uses TF-IDF feature extraction and Logistic Regression.
+
+The output classes are:
+
+- Legitimate
+- Spam
+
+# 9. SYSTEM IMPLEMENTATION
+
+The project is implemented using Python and Flask.
+
+The major components are:
+
+**Frontend:** A single-page dashboard developed using HTML, CSS and JavaScript.
+
+**Backend:** Flask handles incoming requests, model predictions and database operations.
+
+**Machine Learning:** Three trained models classify URL, email and SMS inputs.
+
+**Database:** SQLite stores scan records, including input type, prediction, confidence estimate and timestamp.
+
+**Analytics:** Dashboard charts display scan distribution, prediction distribution and daily scan activity.
+
+**Reporting:** The application provides CSV export of saved scan records.
+
+# 10. MODEL EVALUATION
+
+The models were evaluated using separate held-out test datasets.
+
+| Model | Accuracy | Test Records |
+|---|---:|---:|
+| URL Phishing Detection | 99.35% | 47,074 |
+| Email Phishing Detection | 97.91% | 2,629 |
+| SMS Spam Detection | 98.06% | 1,032 |
+
+## 10.1 Evaluation Metrics
+
+**Accuracy:** Measures the proportion of correctly classified test examples.
+
+**Precision:** Measures how often predictions for a particular class are correct.
+
+**Recall:** Measures how many actual examples of a particular class were identified.
+
+**F1-score:** Combines precision and recall using their harmonic mean.
+
+**Confusion Matrix:** Shows correct and incorrect classifications for each class.
+
+## 10.2 URL Model Confusion Matrix
+
+| Actual / Predicted | Legitimate | Phishing |
+|---|---:|---:|
+| Legitimate | 26,970 | 0 |
+| Phishing | 306 | 19,798 |
+
+## 10.3 Email Model Confusion Matrix
+
+| Actual / Predicted | Legitimate | Phishing |
+|---|---:|---:|
+| Legitimate | 1,619 | 28 |
+| Phishing | 27 | 955 |
+
+## 10.4 SMS Model Confusion Matrix
+
+| Actual / Predicted | Legitimate | Spam |
+|---|---:|---:|
+| Legitimate | 891 | 13 |
+| Spam | 7 | 121 |
+
+**Evaluation note:** These results represent performance on the selected held-out test datasets. They do not guarantee equivalent performance on new real-world threats. Dataset bias, duplicate patterns and possible domain overlap can affect results.
+
+# 11. DATABASE DESIGN
+
+The application uses SQLite.
+
+The scan history table contains the following fields:
+
+| Field | Description |
+|---|---|
+| id | Unique scan identifier |
+| input_text | Submitted URL or message |
+| input_type | URL, EMAIL or SMS |
+| prediction | Classification result |
+| confidence | Model-derived confidence estimate |
+| scanned_at | Date and time of scan |
+
+# 12. TESTING AND VALIDATION
+
+The following functional test scenarios are defined for the application.
+
+| Test | Expected Result |
+|---|---|
+| Open dashboard | Dashboard loads |
+| Submit URL | URL classification result appears |
+| Submit email | Email classification result appears |
+| Submit SMS | SMS classification result appears |
+| Open model evaluation | Evaluation metrics appear |
+| Refresh analytics | Analytics are updated |
+| Open scan history | Saved scans are displayed |
+| Download CSV | Scan report is downloaded |
+
+The dashboard was observed displaying model evaluation results, analytics and saved scan history during project verification.
+
+Individual test scenarios should be executed and recorded before final submission.
+
+# 13. LIMITATIONS
+
+- The models depend on their training datasets.
+- Dataset bias can affect predictions.
+- Held-out test results do not guarantee real-world performance.
+- The application does not perform live DNS or WHOIS checks.
+- It does not connect to live threat-intelligence feeds.
+- It does not independently verify sender identity.
+- It cannot guarantee detection of previously unseen attacks.
+- Model confidence values are estimates and not safety guarantees.
+
+# 14. FUTURE SCOPE
+
+1. Integration with trusted live threat-intelligence sources.
+2. Domain reputation and DNS-based analysis.
+3. Improved model training using independent datasets.
+4. Explainable AI for better interpretation of predictions.
+5. Secure authentication and user management.
+6. PDF report generation.
+7. Improved detection of malicious links and message patterns.
+8. Deployment using a production-grade web server.
+
+# 15. CONCLUSION
+
+Cyber Sentinel demonstrates the integration of machine learning and web technologies for basic cybersecurity threat classification.
+
+The platform uses three separate models to analyze URLs, emails and SMS messages. Flask provides a common dashboard, while SQLite maintains scan history.
+
+The system also includes model evaluation, analytics and CSV report generation.
+
+The project provides practical experience in data preprocessing, machine learning, backend development, database integration and web application development.
+
+Cyber Sentinel is an academic prototype that demonstrates the potential of machine learning in supporting cybersecurity analysis. It is not a replacement for professional security systems.
+
+---
+
+**PROJECT NAME:** CYBER SENTINEL
+
+**PROJECT DOMAIN:** ARTIFICIAL INTELLIGENCE AND CYBERSECURITY
+
+**END OF REPORT**

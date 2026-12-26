@@ -1,0 +1,82 @@
+﻿# CYBER SENTINEL
+## Testing and Validation Documentation
+
+### 1. Introduction
+
+This document describes the functional testing and validation activities for the Cyber Sentinel application.
+
+The platform includes URL phishing detection, email phishing detection, SMS spam detection, model evaluation, analytics, scan history and CSV report generation.
+
+### 2. Testing Objectives
+
+- Verify that the dashboard loads correctly.
+- Verify that each detection model can process its corresponding input.
+- Verify that classification results are displayed.
+- Verify that scan records are stored in SQLite.
+- Verify that dashboard statistics and analytics are displayed.
+- Verify that model evaluation information is loaded.
+- Verify that CSV reports can be downloaded.
+
+### 3. Functional Test Cases
+
+| Test ID | Test Scenario | Expected Result |
+|---|---|---|
+| TC01 | Open the dashboard | Dashboard loads |
+| TC02 | Submit a URL | URL classification is displayed |
+| TC03 | Submit an email | Email classification is displayed |
+| TC04 | Submit an SMS | SMS classification is displayed |
+| TC05 | Open AI Models | Three model cards appear |
+| TC06 | Open Model Evaluation | Evaluation metrics appear |
+| TC07 | View confusion matrices | Matrices are displayed |
+| TC08 | View analytics | Charts and statistics appear |
+| TC09 | Refresh analytics | Analytics update |
+| TC10 | Open scan history | Saved scan records appear |
+| TC11 | Download scan report | CSV file is downloaded |
+
+### 4. Model Evaluation Testing
+
+The models were evaluated using held-out test datasets.
+
+| Model | Accuracy |
+|---|---:|
+| URL Phishing Detection | 99.35% |
+| Email Phishing Detection | 97.91% |
+| SMS Spam Detection | 98.06% |
+
+The evaluation includes precision, recall, F1-score and confusion matrices.
+
+### 5. Database Testing
+
+The application uses SQLite to store scan records.
+
+The database table includes:
+
+- Scan ID
+- Input text
+- Input type
+- Prediction
+- Confidence estimate
+- Scan date and time
+
+Scan history is displayed through the dashboard.
+
+### 6. Report Generation Testing
+
+The application provides a CSV export feature.
+
+The downloaded report is intended to contain saved scan records that can be opened using spreadsheet software.
+
+### 7. Testing Limitations
+
+- The functional test scenarios must be checked against the running application.
+- Model accuracy is measured on held-out datasets.
+- The test results do not guarantee detection of all real-world threats.
+- Independent external security testing has not been established by this project.
+
+### 8. Conclusion
+
+The testing documentation defines the main functional checks for Cyber Sentinel.
+
+The application provides URL, email and SMS classification, model evaluation, analytics, scan history and CSV report functionality.
+
+Further testing with independent datasets and real-world scenarios is recommended before practical deployment.

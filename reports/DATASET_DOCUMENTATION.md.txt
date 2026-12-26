@@ -1,0 +1,150 @@
+﻿# CYBER SENTINEL
+## Dataset Documentation
+
+This document describes the datasets used to train the machine-learning models in Cyber Sentinel.
+
+---
+
+## 1. SMS Spam Collection Dataset
+
+**Dataset name:** SMS Spam Collection
+
+**Source:** UCI Machine Learning Repository
+
+**Dataset URL:**  
+https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+
+**Purpose:** Training the SMS Spam Detection model.
+
+**Original labels:**
+- ham: Legitimate SMS
+- spam: Spam SMS
+
+**Cleaned dataset statistics:**
+
+| Category | Records |
+|---|---:|
+| Legitimate | 4,518 |
+| Spam | 642 |
+| Total | 5,160 |
+
+**Preprocessing performed:**
+- Loaded the original SMS dataset.
+- Checked missing values.
+- Removed duplicate records.
+- Standardized labels into Legitimate and Spam.
+- Saved the cleaned dataset for model training.
+
+**Model:** TF-IDF + Logistic Regression.
+
+---
+
+## 2. PhiUSIIL Phishing URL Dataset
+
+**Dataset name:** PhiUSIIL Phishing URL Dataset
+
+**Source:** UCI Machine Learning Repository
+
+**Dataset URL:**  
+https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset
+
+**Purpose:** Training the URL Phishing Detection model.
+
+**Original label mapping used:**
+- 1: Legitimate
+- 0: Phishing
+
+**Cleaned dataset statistics:**
+
+| Category | Records |
+|---|---:|
+| Legitimate | 134,850 |
+| Phishing | 100,520 |
+| Total | 235,370 |
+
+**Preprocessing performed:**
+- Loaded the original dataset.
+- Selected the URL and target label.
+- Removed duplicate records.
+- Prepared the cleaned URL dataset.
+- Saved the processed data for model training.
+
+**Model:** Character-level HashingVectorizer + SGDClassifier with log-loss.
+
+---
+
+## 3. Phishing Email Dataset
+
+**Dataset name:** Phishing Email Dataset
+
+**Source:** Hugging Face
+
+**Dataset URL:**  
+https://huggingface.co/datasets/zefang-liu/phishing-email-dataset
+
+**Original file:** Phishing_Email.csv
+
+**Purpose:** Training the Email Phishing Detection model.
+
+**Cleaned dataset statistics:**
+
+| Category | Records |
+|---|---:|
+| Legitimate | 10,978 |
+| Phishing | 6,543 |
+| Total | 17,521 |
+
+**Preprocessing performed:**
+- Loaded the original CSV dataset.
+- Examined missing values and duplicate records.
+- Removed records with missing email text.
+- Removed duplicate emails.
+- Checked for conflicting labels.
+- Prepared cleaned email text and labels for model training.
+
+**Model:** TF-IDF + SGDClassifier with log-loss.
+
+**Model version:** Email model V2.
+
+---
+
+## 4. Dataset Summary
+
+| Dataset | Total Clean Records | Model |
+|---|---:|---|
+| SMS | 5,160 | Logistic Regression |
+| URL | 235,370 | SGDClassifier |
+| Email | 17,521 | SGDClassifier |
+
+---
+
+## 5. Data Handling and Licensing
+
+The datasets were obtained from their respective public dataset repositories.
+
+The original dataset providers should be consulted for the applicable licenses, terms of use, attribution requirements, and redistribution permissions.
+
+This project documentation does not independently certify the licensing status of the datasets.
+
+The processed datasets are used for academic machine-learning experimentation and classification.
+
+---
+
+## 6. Dataset Limitations
+
+- Dataset samples may not represent every type of real-world phishing attack.
+- Language, writing style, and threat patterns can change over time.
+- Duplicate removal and preprocessing can affect dataset composition.
+- Dataset imbalance may influence model performance.
+- High test-set accuracy does not guarantee successful detection of new threats.
+- Independent testing with unseen real-world data is necessary before practical deployment.
+
+---
+
+## 7. Conclusion
+
+Three separate datasets were used to train the URL, email, and SMS classification models in Cyber Sentinel.
+
+The datasets were cleaned and prepared before model training. Their corresponding models were evaluated using held-out test datasets.
+
+The results provide an experimental assessment of model performance and should not be interpreted as a guarantee of real-world cybersecurity protection.
